@@ -15,6 +15,7 @@ tags:
   - LLM
 history: 
   - at: "2026-08-16T00:00:00+09:00"
+    summary: "初版公開"
 draft: false
 ---
 
