@@ -13,6 +13,7 @@ history:
     summary: "関連リンクを追加"
 draft: false
 ---
+※この記事はGeminiが作成したものです。
 
 ## 開設の背景
 
