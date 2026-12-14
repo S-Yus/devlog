@@ -42,7 +42,7 @@ npm install
 npm run dev
 ```
 
-表示されたローカルURLをブラウザで開きます。開発環境では`draft: true`の記事も一覧と個別ページに表示されます。
+`npm install`時にこのリポジトリ用のGitフックも有効化されます。表示されたローカルURLをブラウザで開きます。開発環境では`draft: true`の記事も一覧と個別ページに表示されます。
 
 ## 記事を作成する
 
@@ -98,7 +98,7 @@ npm run new:reading:deep -- performance-law-of-large-language-models
 draft: false
 ```
 
-Guideでは手順を実際に再検証したうえで，必要に応じて`status: verified`へ変更します。公開時は`draft: false`に変更した後，`npm run history -- 記事パス`で更新履歴を生成します。Frontmatterの必須項目や列挙値に誤りがあると型検査またはビルドが失敗します。
+Guideでは手順を実際に再検証したうえで，必要に応じて`status: verified`へ変更します。公開時は`draft: false`に変更し，記事を`git add`して通常どおりcommitします。commit直前にGitフックが必要な更新履歴を生成し，同じcommitへ自動で含めます。Frontmatterの必須項目や列挙値に誤りがあると型検査またはビルドが失敗します。
 
 ```yaml
 history:
@@ -108,15 +108,9 @@ history:
     summary: "動作確認手順を追加"
 ```
 
-`draft: false`の記事には1件以上の履歴が必要です。時刻には日本時間の`+09:00`まで記録してください。
+`draft: false`の記事には1件以上の履歴が必要です。新規記事の`history: []`はcommit時に`初版公開`へ自動変換されます。既存記事では直前のcommitとの差分から履歴が生成されます。句読点，空白，見出し階層，コメント，正規化後40文字未満の本文修正は無視し，コード，数式，URL，数値，重要表現の変更は短くても記録します。
 
-更新履歴は直前のGitコミットとの差分から自動生成できます。
-
-```bash
-npm run history -- src/content/reading/article-slug.md
-```
-
-`--dry-run`を付けるとファイルを変更せず判定結果だけ表示します。句読点，空白，見出し階層，コメント，正規化後40文字未満の本文修正は無視します。コード，数式，URL，数値，重要表現の変更は短くても記録します。
+Gitフックを再設定する必要がある場合だけ，`npm run setup:hooks`を実行します。`npm run history -- 記事パス`は手動確認・復旧用として残していますが，通常の公開作業では不要です。
 
 ## 検査と本番ビルド
 
@@ -210,13 +204,13 @@ Pagesプロジェクトの **Custom domains → Set up a custom domain** で`yus
 ```bash
 npm run new:guide -- article-slug
 npm run dev
-npm run build
-git add .
+git add src/content/guides/article-slug.md
 git commit -m "Add guide: article title"
+npm run build
 git push
 ```
 
-push後，GitHub Actionsが品質確認を行い，Cloudflare Pagesが`main`を自動ビルドして公開します。作業記録は最初のコマンドを`npm run new:devlog -- article-slug`，日誌は`npm run new:journal`へ変更します。
+`git commit`の時点で更新履歴が自動生成されます。push後，GitHub Actionsが品質確認を行い，Cloudflare Pagesが`main`を自動ビルドして公開します。作業記録は最初のコマンドを`npm run new:devlog -- article-slug`，日誌は`npm run new:journal`へ変更します。
 
 ## トラブルシューティング
 

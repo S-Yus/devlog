@@ -242,6 +242,48 @@ export function analyzeChanges(beforeSource, afterSource) {
   return { ...result, summary: material ? buildSummary(result) : undefined };
 }
 
+export function planHistoryUpdate(previousSource, currentSource) {
+  const currentDocument = splitDocument(currentSource);
+  const draft = getFrontmatterValue(currentDocument.frontmatter, 'draft') !== 'false';
+  if (draft) return { action: 'skip', reason: 'draft' };
+
+  const currentHistoryCount = countHistoryEntries(currentDocument.frontmatter);
+  if (!previousSource) {
+    return currentHistoryCount > 0
+      ? { action: 'skip', reason: 'already-added' }
+      : { action: 'add', summary: '初版公開' };
+  }
+
+  const previousDocument = splitDocument(previousSource);
+  const previousHistoryCount = countHistoryEntries(previousDocument.frontmatter);
+  if (currentHistoryCount > previousHistoryCount) {
+    return { action: 'skip', reason: 'already-added' };
+  }
+  if (currentHistoryCount === 0) return { action: 'add', summary: '初版公開' };
+
+  const result = analyzeChanges(previousSource, currentSource);
+  if (!result.material) {
+    return { action: 'skip', reason: 'minor', textChangeSize: result.textChangeSize };
+  }
+  return { action: 'add', summary: result.summary };
+}
+
+export function formatJapanTimestamp(date = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(date).map(({ type, value }) => [type, value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}+09:00`;
+}
+
 function escapeYamlString(value) {
   return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }

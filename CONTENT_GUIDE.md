@@ -69,17 +69,14 @@ status: deprecated
 
 Guide，Devlog，Readingは，Frontmatterの`history`で公開・更新履歴を管理します。本文に`更新履歴`見出しを手書きする必要はありません。
 
-記事を`draft: false`にした後，次のコマンドで直前のGitコミットと現在の記事を比較し，必要な更新履歴を自動追加します。
+記事を`draft: false`にして`git add`し，通常どおりcommitします。commit直前にGitフックがステージ済みの記事と直前のcommitを比較し，必要な履歴を生成して同じcommitへ自動で含めます。
 
 ```bash
-npm run history -- src/content/reading/article-slug.md
+git add src/content/reading/article-slug.md
+git commit -m "Add reading: article title"
 ```
 
-ファイルを変更せず判定結果だけ確認する場合：
-
-```bash
-npm run history -- src/content/reading/article-slug.md --dry-run
-```
+新規記事の`history: []`は`初版公開`へ自動変換されます。既存記事では重要な差分がある場合だけ履歴が追記されます。
 
 次の変更は更新履歴に含めません。
 
@@ -97,7 +94,7 @@ npm run history -- src/content/reading/article-slug.md --dry-run
 - 「できる / できない」「推奨 / 非推奨」などの重要表現
 - タイトル，概要，状態，読了日
 
-新規記事には`初版公開`を追加します。同じ差分に対して二回実行しても，履歴は重複しません。
+同じ差分に対して履歴は重複しません。記事の一部だけがステージされている場合は，未ステージの内容を上書きしないようcommitを停止します。表示された記事をもう一度`git add`してからcommitします。
 
 ```yaml
 history:
@@ -109,12 +106,14 @@ history:
 
 - 古い履歴から順に並べる
 - `at`は`YYYY-MM-DDTHH:mm:ss+09:00`形式で記録する
-- `summary`はスクリプトが変更種別と対象見出しから生成する
-- 公開時は`draft: false`にした後に`npm run history -- 記事パス`を実行する
+- `summary`はGitフックが変更種別と対象見出しから生成する
+- 公開時は`draft: false`にした記事を`git add`してcommitするだけでよい
 - 自動生成した内容が適切でない場合は`summary`だけ手動で修正できる
 - 下書き中は`history: []`でよい
 
 記事末尾の表示，ヘッダーの公開・更新日時，検索エンジン向けの公開・更新日時はこの履歴から自動生成されます。
+
+Gitフックは`npm install`時に有効化されます。動かない場合は`npm run setup:hooks`を実行します。`npm run history -- 記事パス`は手動確認・復旧用であり，通常の運用では使いません。
 
 ## テンプレートの関連リンク
 

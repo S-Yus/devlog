@@ -4,6 +4,8 @@ import {
   analyzeChanges,
   appendHistory,
   countHistoryEntries,
+  formatJapanTimestamp,
+  planHistoryUpdate,
   splitDocument,
 } from './history-rules.mjs';
 
@@ -87,4 +89,36 @@ test('既存のhistoryの末尾に追加できる', () => {
   const frontmatter = splitDocument(updated).frontmatter;
   assert.equal(countHistoryEntries(frontmatter), 2);
   assert.match(updated, /summary: "結果を追加"/);
+});
+
+test('新規の公開記事は初版公開を追加する', () => {
+  const source = `---\ntitle: "Test"\nhistory: []\ndraft: false\n---\nBody`;
+  assert.deepEqual(planHistoryUpdate(undefined, source), {
+    action: 'add',
+    summary: '初版公開',
+  });
+});
+
+test('下書きは更新履歴を追加しない', () => {
+  const source = `---\ntitle: "Test"\nhistory: []\ndraft: true\n---\nBody`;
+  assert.deepEqual(planHistoryUpdate(undefined, source), {
+    action: 'skip',
+    reason: 'draft',
+  });
+});
+
+test('履歴を手動追加済みの差分は重複させない', () => {
+  const before = document('Body');
+  const after = appendHistory(before, '2026-08-11T18:00:00+09:00', '結果を追加');
+  assert.deepEqual(planHistoryUpdate(before, after), {
+    action: 'skip',
+    reason: 'already-added',
+  });
+});
+
+test('日本時間のタイムスタンプを生成する', () => {
+  assert.equal(
+    formatJapanTimestamp(new Date('2026-12-11T03:04:05Z')),
+    '2026-12-11T12:04:05+09:00',
+  );
 });
