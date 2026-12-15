@@ -12,7 +12,6 @@ environment:
   - Windows（ビルド 10.0.26300）
   - WSL 2.4.13 / カーネル 5.15.167.4
   - Ubuntu 24.04.5 LTS
-  - inotify-tools 3.22.6
 estimatedMinutes: 20
 history:
   - at: "2026-12-16T01:35:10+09:00"
