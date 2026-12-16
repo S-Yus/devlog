@@ -256,16 +256,16 @@
   padding-inline: 0.9rem;
   border: 1px solid var(--strong-line);
   border-radius: 0;
-  color: #fff;
-  background: #000;
+  color: var(--action-text);
+  background: var(--action-bg);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .like-button:hover:not(:disabled) {
-  color: #000;
-  background: #fff;
+  color: var(--text);
+  background: var(--surface);
 }
 
 .like-button:disabled {
