@@ -15,8 +15,10 @@ technologies:
   - Encryption
 repositoryUrl: "https://github.com/S-Yus/ic-coder"
 siteUrl: ""
-history: []
-draft: true
+history:
+  - at: "2026-12-16T21:31:27+09:00"
+    summary: "初版公開"
+draft: false
 ---
 
 ## 概要
