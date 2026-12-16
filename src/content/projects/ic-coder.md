@@ -2,7 +2,7 @@
 title: "IC Coder"
 description: "Suicaをかざしてファイルを暗号化・復号する操作を試作する"
 publishedAt: 2026-12-16
-status: planning
+status: completed
 tags:
   - Development
   - WSL
@@ -18,6 +18,8 @@ siteUrl: ""
 history:
   - at: "2026-12-16T21:31:27+09:00"
     summary: "初版公開"
+  - at: "2026-12-16T21:33:41+09:00"
+    summary: "状態を更新"
 draft: false
 ---
 
