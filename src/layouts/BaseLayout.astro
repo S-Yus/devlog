@@ -30,6 +30,20 @@ const canonical = new URL(canonicalPath, Astro.site ?? Astro.url.origin);
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('yusei-dev-theme');
+        } catch {
+          // The site still works when storage is blocked.
+        }
+        document.documentElement.dataset.theme =
+          theme === 'light' || theme === 'dark'
+            ? theme
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>

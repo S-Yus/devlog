@@ -7,11 +7,28 @@
   --line: #b5b5b5;
   --strong-line: #000000;
   --accent: #000000;
+  --action-bg: #000000;
+  --action-text: #ffffff;
+  --warning-text: #852f00;
   --measure: 88rem;
   --article-measure: 48rem;
   --space: clamp(0.75rem, 2vw, 1.5rem);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-synthesis: none;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141414;
+  --surface: #1b1b1b;
+  --text: #f3f3f3;
+  --muted: #b8b8b8;
+  --line: #626262;
+  --strong-line: #c5c5c5;
+  --accent: #f3f3f3;
+  --action-bg: #eeeeee;
+  --action-text: #141414;
+  --warning-text: #ffc096;
 }
 
 *,
@@ -157,6 +174,42 @@ main {
   text-decoration-thickness: 0.14em;
 }
 
+.header-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--strong-line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--action-text);
+  background: var(--action-bg);
+}
+
+.theme-toggle[hidden],
+.theme-sun,
+:root[data-theme='dark'] .theme-moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-sun {
+  display: block;
+}
+
 .global-search {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -173,13 +226,14 @@ main {
 .global-search input {
   min-width: 0;
   padding: 0.35rem 0.55rem;
-  background: #fff;
+  color: var(--text);
+  background: var(--surface);
 }
 
 .global-search button {
   padding-inline: 0.75rem;
-  color: #fff;
-  background: #000;
+  color: var(--action-text);
+  background: var(--action-bg);
   cursor: pointer;
 }
 
@@ -341,7 +395,7 @@ main {
 }
 
 .draft-label {
-  color: #852f00;
+  color: var(--warning-text);
 }
 
 .post-like-count {
@@ -397,8 +451,8 @@ main {
 .sort-controls button[aria-pressed='true'],
 .filter-controls button:hover,
 .filter-controls button[aria-pressed='true'] {
-  color: #fff;
-  background: #000;
+  color: var(--action-text);
+  background: var(--action-bg);
 }
 
 .filter-empty {
@@ -555,13 +609,14 @@ main {
 .search-controls input {
   min-width: 0;
   padding: 0.65rem 0.8rem;
+  color: var(--text);
   background: var(--surface);
 }
 
 .search-controls button {
   padding-inline: 1.4rem;
-  color: #fff;
-  background: #111;
+  color: var(--action-text);
+  background: var(--action-bg);
   cursor: pointer;
 }
 
@@ -616,7 +671,7 @@ main {
     justify-self: end;
   }
 
-  .global-search {
+  .header-actions {
     grid-column: 1 / -1;
   }
 }
