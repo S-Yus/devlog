@@ -7,6 +7,8 @@ const FRONTMATTER_LABELS = {
   description: '概要',
   sourceTitle: '参照元',
   sourceUrl: '参照先',
+  repositoryUrl: 'リポジトリURL',
+  siteUrl: '公開URL',
   status: '状態',
   readAt: '読了日',
 };

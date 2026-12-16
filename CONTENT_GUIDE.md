@@ -1,6 +1,6 @@
 # コンテンツ基準
 
-記事を書き始める前に，Guide，Devlog，Readingのどれに入れるかを決めます。Projectsは記事ではなく制作物の紹介に使います。
+記事を書き始める前に，Guide，Devlog，Reading，Projectsのどれに入れるかを決めます。すべてMarkdown記事として管理します。
 
 ## Guide
 
@@ -67,7 +67,7 @@ status: deprecated
 
 ## 更新履歴
 
-Guide，Devlog，Readingは，Frontmatterの`history`で公開・更新履歴を管理します。本文に`更新履歴`見出しを手書きする必要はありません。
+Guide，Devlog，Reading，Projectsは，Frontmatterの`history`で公開・更新履歴を管理します。本文に`更新履歴`見出しを手書きする必要はありません。
 
 記事を`draft: false`にして`git add`し，通常どおりcommitします。commit直前にGitフックがステージ済みの記事と直前のcommitを比較し，必要な履歴を生成して同じcommitへ自動で含めます。
 
@@ -117,14 +117,14 @@ Gitフックは`npm install`時に有効化されます。動かない場合は`
 
 ## テンプレートの関連リンク
 
-GuideとDevlogの新規テンプレートは，本文に小見出しを自動生成せず，末尾の`関連リンク`だけを用意します。Readingは読書メモ用の見出しと`関連リンク`を用意します。不要な見出しは削除してかまいません。
+GuideとDevlogの新規テンプレートは，本文に小見出しを自動生成せず，末尾の`関連リンク`だけを用意します。ReadingとProjectsは用途に合わせた見出しと`関連リンク`を用意します。不要な見出しは削除してかまいません。
 
 `関連リンク`には次の4リンクを必ず含めます。
 
 - [Guide一覧](/guides/)
 - [Devlog一覧](/devlog/)
 - [Reading一覧](/reading/)
-- [Projects](/projects/)
+- [Projects一覧](/projects/)
 
 ## Devlog
 
@@ -266,6 +266,12 @@ $$
 
 完成した制作物や継続中のプロジェクトを紹介する場所です。
 
+```bash
+npm run new:project -- project-slug
+```
+
+`src/content/projects/project-slug.md`が生成されます。Project記事も`draft`，`history`，前後の記事，いいね，検索，RSSの対象です。
+
 - 何を作ったか
 - なぜ作ったか
 - 自分の担当範囲
@@ -276,6 +282,34 @@ $$
 - 関連するGuideとDevlog
 
 操作手順そのものはGuide，制作中の経過はDevlogへ分けます。
+
+### Frontmatter
+
+```yaml
+title: "掲示板"
+description: "仕組みを理解しながら実装する小規模な掲示板"
+publishedAt: 2026-12-16
+status: ongoing
+tags:
+  - Web
+technologies:
+  - Node.js
+  - SQLite
+repositoryUrl: "https://github.com/ユーザー名/リポジトリ名"
+siteUrl: ""
+history: []
+draft: true
+```
+
+`repositoryUrl`と`siteUrl`は任意です。リンクがまだなければ空欄のままにします。
+
+| status | 基準 |
+|---|---|
+| `planning` | 構想や設計を整理している |
+| `ongoing` | 開発・改善を続けている |
+| `paused` | 一時的に作業を止めている |
+| `completed` | 当初の目的を達成した |
+| `archived` | 終了し，今後は更新しない |
 
 ## 判断に迷ったとき
 
@@ -297,6 +331,7 @@ Guideとして書き始めても，検証が終わらなければDevlogへ移し
 - 日付と記事種別が正しい
 - DevlogとReadingでは`status`が内容と一致している
 - Readingを読み終えた場合は`readAt`を入れた
+- Projectsでは`status`と`technologies`を現在の状態に合わせた
 - 秘密情報が含まれていない
 - 内部リンクと外部リンクを開ける
 - コマンドと手順を確認した

@@ -75,6 +75,14 @@ test('意味を反転させる変更は短くても記録する', () => {
   assert.ok(result.protectedKinds.includes('重要な表現'));
 });
 
+test('Projectの公開URL変更は記録する', () => {
+  const before = document('## 概要\n\nProject。', 'siteUrl: ""\n');
+  const after = document('## 概要\n\nProject。', 'siteUrl: "https://example.com"\n');
+  const result = analyzeChanges(before, after);
+  assert.equal(result.material, true);
+  assert.ok(result.metadata.includes('公開URL'));
+});
+
 test('history: []に履歴を追加できる', () => {
   const source = `---\ntitle: "Test"\nhistory: []\ndraft: false\n---\nBody`;
   const updated = appendHistory(source, '2026-08-10T18:00:00+09:00', '初版公開');

@@ -20,6 +20,7 @@
     "new:journal": "node scripts/new-content.mjs journal",
     "new:reading": "node scripts/new-content.mjs reading",
     "new:reading:deep": "node scripts/new-content.mjs reading-deep",
+    "new:project": "node scripts/new-content.mjs project",
     "history": "node scripts/update-history.mjs"
   },
   "dependencies": {

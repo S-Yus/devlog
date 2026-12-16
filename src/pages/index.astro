@@ -3,15 +3,18 @@ import { getCollection } from 'astro:content';
 import PostList from '../components/PostList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { isVisible, newestFirst } from '../lib/content';
+import { getProjectStatusLabel } from '../lib/project-statuses';
 import { getReadingSourceTypeListLabel } from '../lib/reading-source-types';
 
 const guideEntries = (await getCollection('guides')).filter(isVisible).sort(newestFirst);
 const devlogEntries = (await getCollection('devlog')).filter(isVisible).sort(newestFirst);
 const readingEntries = (await getCollection('reading')).filter(isVisible).sort(newestFirst);
+const projectEntries = (await getCollection('projects')).filter(isVisible).sort(newestFirst);
 const guides = guideEntries.slice(0, 5);
 const devlog = devlogEntries.slice(0, 5);
 const reading = readingEntries.slice(0, 5);
-const description = 'Yuseiの技術メモ。確認済みの手順，開発中の記録，読んだ資料の考察。';
+const projects = projectEntries.slice(0, 5);
+const description = 'Yuseiの技術メモ。確認済みの手順，開発中の記録，読んだ資料の考察，制作物。';
 ---
 
 <BaseLayout description={description}>
@@ -20,11 +23,12 @@ const description = 'Yuseiの技術メモ。確認済みの手順，開発中の
       <p class="eyebrow">INDEX / YUSEI.DEV</p>
       <h1>Yusei.dev</h1>
     </div>
-    <p>確認済みの手順は Guides，作業中の記録は Devlog，読んだ資料は Reading。</p>
+    <p>確認済みの手順は Guides，作業中の記録は Devlog，読んだ資料は Reading，制作物は Projects。</p>
     <dl class="site-stats" aria-label="公開件数">
       <div><dt>Guides</dt><dd>{guideEntries.length}</dd></div>
       <div><dt>Devlog</dt><dd>{devlogEntries.length}</dd></div>
       <div><dt>Reading</dt><dd>{readingEntries.length}</dd></div>
+      <div><dt>Projects</dt><dd>{projectEntries.length}</dd></div>
     </dl>
   </section>
 
@@ -64,12 +68,19 @@ const description = 'Yuseiの技術メモ。確認済みの手順，開発中の
     }))} />
   </section>
 
-  <section class="project-callout" aria-labelledby="projects-heading">
-    <div>
-      <p class="eyebrow">WORK</p>
-      <h2 id="projects-heading">Projects</h2>
-      <p>準備中。</p>
+  <section class="home-reading" aria-labelledby="latest-projects">
+    <div class="section-heading">
+      <h2 id="latest-projects">Projects</h2>
+      <a href="/projects/">一覧 →</a>
     </div>
-    <a class="text-link" href="/projects/">開く →</a>
+    <PostList
+      posts={projects.map((entry) => ({
+        ...entry.data,
+        href: `/projects/${entry.id}/`,
+        type: getProjectStatusLabel(entry.data.status),
+        draft: entry.data.draft,
+      }))}
+      emptyMessage="公開中のProjectはありません。"
+    />
   </section>
 </BaseLayout>

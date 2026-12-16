@@ -28,7 +28,7 @@ const stagedFiles = git([
   '--diff-filter=ACMR',
   '-z',
 ]).split('\0').filter((file) =>
-  /^src\/content\/(?:guides|devlog|reading)\/.+\.md$/.test(file),
+  /^src\/content\/(?:guides|devlog|reading|projects)\/.+\.md$/.test(file),
 );
 
 if (stagedFiles.length === 0) process.exit(0);

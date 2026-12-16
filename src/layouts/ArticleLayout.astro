@@ -4,6 +4,7 @@ import CodeCopy from '../components/CodeCopy.astro';
 import LikeButton from '../components/LikeButton.astro';
 import BaseLayout from './BaseLayout.astro';
 import { formatDate, formatDateTime } from '../lib/content';
+import { getProjectStatusLabel } from '../lib/project-statuses';
 import { getReadingSourceTypeLabel, getReadingStatusLabel } from '../lib/reading-source-types';
 import 'katex/dist/katex.min.css';
 import '../styles/article.css';
@@ -17,6 +18,7 @@ type Props = (
   | { entry: CollectionEntry<'guides'>; kind: 'Guide' }
   | { entry: CollectionEntry<'devlog'>; kind: 'Devlog' }
   | { entry: CollectionEntry<'reading'>; kind: 'Reading' }
+  | { entry: CollectionEntry<'projects'>; kind: 'Project' }
 ) & {
   previous?: ArticleLink;
   next?: ArticleLink;
@@ -27,10 +29,11 @@ const data = entry.data;
 const isGuide = kind === 'Guide';
 const isDevlog = kind === 'Devlog';
 const isReading = kind === 'Reading';
+const isProject = kind === 'Project';
 const isJournal = isDevlog && 'kind' in data && data.kind === 'journal';
 const publishedAt = data.history[0]?.at ?? data.publishedAt;
 const updatedAt = data.history.length > 1 ? data.history.at(-1)?.at : undefined;
-const sectionPath = isGuide ? 'guides' : isReading ? 'reading' : 'devlog';
+const sectionPath = isGuide ? 'guides' : isReading ? 'reading' : isProject ? 'projects' : 'devlog';
 const canonicalPath = `/${sectionPath}/${entry.id}/`;
 const readingSourceLabel = 'sourceType' in data ? getReadingSourceTypeLabel(data.sourceType) : undefined;
 const readAt = 'sourceType' in data ? data.readAt : undefined;
@@ -71,7 +74,9 @@ const structuredData = {
           ? kind
           : isReading
             ? `Reading / ${readingSourceLabel}`
-            : `Devlog / ${isJournal ? 'Journal' : 'Worklog'}`}
+            : isProject
+              ? 'Project'
+              : `Devlog / ${isJournal ? 'Journal' : 'Worklog'}`}
       </p>
       <h1 data-pagefind-meta="title">{data.title}</h1>
       <p class="article-description" data-pagefind-meta="description">{data.description}</p>
@@ -110,10 +115,22 @@ const structuredData = {
             <dd>{readingStatusLabel}</dd>
           </div>
         )}
-        {!isReading && 'status' in data && (
+        {isProject && 'technologies' in data && (
+          <div>
+            <dt>状態</dt>
+            <dd>{getProjectStatusLabel(data.status)}</dd>
+          </div>
+        )}
+        {!isReading && !isProject && 'status' in data && (
           <div>
             <dt>状態</dt>
             <dd>{data.status}</dd>
+          </div>
+        )}
+        {isProject && 'technologies' in data && data.technologies.length > 0 && (
+          <div>
+            <dt>使用技術</dt>
+            <dd>{data.technologies.join(' / ')}</dd>
           </div>
         )}
         {isGuide && 'estimatedMinutes' in data && (
@@ -139,6 +156,15 @@ const structuredData = {
         <p class="eyebrow">SOURCE</p>
         <a href={data.sourceUrl} rel="external">{data.sourceTitle} ↗</a>
         {data.authors.length > 0 && <p>{data.authors.join(', ')}</p>}
+      </aside>
+    )}
+    {isProject && 'technologies' in data && (data.siteUrl || data.repositoryUrl) && (
+      <aside class="project-links" aria-label="プロジェクトのリンク">
+        <p class="eyebrow">LINKS</p>
+        <ul>
+          {data.siteUrl && <li><a href={data.siteUrl} rel="external">公開ページ</a></li>}
+          {data.repositoryUrl && <li><a href={data.repositoryUrl} rel="external">ソースコード</a></li>}
+        </ul>
       </aside>
     )}
     <div class="article-body">

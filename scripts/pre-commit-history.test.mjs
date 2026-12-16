@@ -19,9 +19,11 @@ const newArticle = `---
 title: "Test"
 description: "Test article"
 publishedAt: 2026-12-14
-kind: journal
+status: ongoing
 tags:
   - Test
+technologies:
+  - Astro
 history: []
 draft: false
 ---
@@ -33,7 +35,7 @@ draft: false
 
 test('commit前処理が新規公開記事の履歴を生成して再ステージする', async () => {
   const repository = await mkdtemp(join(tmpdir(), 'yusei-history-hook-'));
-  const article = 'src/content/devlog/2026-12-14.md';
+  const article = 'src/content/projects/test-project.md';
 
   try {
     git(repository, ['init', '-q']);

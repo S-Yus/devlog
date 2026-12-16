@@ -1,6 +1,6 @@
 # Yusei.dev
 
-技術ツールの実行手順，トラブルシューティング，開発・研究の記録を公開する，静的な技術ブログ兼ポートフォリオサイトです。完成版の記事を **Guides**，検証途中の記録を **Devlog**，読んだ論文や記事の要点と考察を **Reading** として管理します。記事はCMSを使わずMarkdownで管理し，いいね数だけをCloudflare D1へ保存します。外部トラッキングは使用しません。
+技術ツールの実行手順，トラブルシューティング，開発・研究の記録を公開する，静的な技術ブログ兼ポートフォリオサイトです。完成版の記事を **Guides**，検証途中の記録を **Devlog**，読んだ論文や記事の要点と考察を **Reading**，制作物を **Projects** として管理します。記事はCMSを使わずMarkdownで管理し，いいね数だけをCloudflare D1へ保存します。外部トラッキングは使用しません。
 
 ## 使用技術
 
@@ -92,6 +92,14 @@ npm run new:reading:deep -- performance-law-of-large-language-models
 
 `src/content/reading/performance-law-of-large-language-models.md`が生成されます。`sourceType`は`paper`，`article`，`documentation`から選びます。`status`は`unread`，`skimmed`，`read`，`deep-read`から選びます。`readAt`は読書中なら空欄のまま，読み終えたら`YYYY-MM-DD`形式で読了日を入れます。
 
+制作物や継続中のプロジェクトは次のコマンドで作成します。
+
+```bash
+npm run new:project -- bulletin-board
+```
+
+`src/content/projects/bulletin-board.md`が生成されます。`status`は`planning`，`ongoing`，`paused`，`completed`，`archived`から選びます。使用技術は`technologies`へ記入し，`repositoryUrl`と`siteUrl`は公開先がある場合だけ記入します。
+
 どちらも作成直後は`draft: true`です。本文を編集し，公開準備ができたらFrontmatterを次のように変更します。
 
 ```yaml
@@ -126,7 +134,7 @@ npm run check
 npm run build
 ```
 
-`npm run build`は`astro check`，`astro build`，`pagefind --site dist`の順に実行します。本番ビルドでは`draft: true`の記事が一覧，個別ページ，Sitemap，RSS，Pagefindから除外されます。
+`npm run build`は`astro check`，`astro build`，`pagefind --site dist`の順に実行します。本番ビルドでは`draft: true`の記事が一覧，個別ページ，Sitemap，RSS，Pagefindから除外されます。Projectsも同じ対象です。
 
 Pagefindを含む生成結果を確認するには次を実行し，表示されたURLの`/search/`を開きます。
 
@@ -210,7 +218,7 @@ npm run build
 git push
 ```
 
-`git commit`の時点で更新履歴が自動生成されます。push後，GitHub Actionsが品質確認を行い，Cloudflare Pagesが`main`を自動ビルドして公開します。作業記録は最初のコマンドを`npm run new:devlog -- article-slug`，日誌は`npm run new:journal`へ変更します。
+`git commit`の時点で更新履歴が自動生成されます。push後，GitHub Actionsが品質確認を行い，Cloudflare Pagesが`main`を自動ビルドして公開します。作業記録は最初のコマンドを`npm run new:devlog -- article-slug`，日誌は`npm run new:journal`，制作物は`npm run new:project -- project-slug`へ変更します。
 
 ## トラブルシューティング
 

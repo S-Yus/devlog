@@ -20,8 +20,8 @@ if (!fileArgument) {
 
 const filePath = resolve(projectRoot, fileArgument);
 const relativePath = relative(projectRoot, filePath).split(sep).join('/');
-if (!/^src\/content\/(?:guides|devlog|reading)\/.+\.md$/.test(relativePath)) {
-  console.error('src/content/guides，devlog，reading内のMarkdownを指定してください。');
+if (!/^src\/content\/(?:guides|devlog|reading|projects)\/.+\.md$/.test(relativePath)) {
+  console.error('src/content/guides，devlog，reading，projects内のMarkdownを指定してください。');
   process.exit(1);
 }
 

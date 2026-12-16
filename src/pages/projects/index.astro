@@ -1,16 +1,29 @@
 ---
+import { getCollection } from 'astro:content';
+import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isVisible, newestFirst } from '../../lib/content';
+import { getProjectStatusLabel, PROJECT_STATUS_OPTIONS } from '../../lib/project-statuses';
+
+const entries = (await getCollection('projects')).filter(isVisible).sort(newestFirst);
 ---
 
-<BaseLayout title="Projects" description="Yuseiの制作物と技術プロジェクトを紹介するページです。">
+<BaseLayout title="Projects" description="制作物と継続中の技術プロジェクトをまとめています。">
   <header class="page-header">
-    <p class="eyebrow">PROJECTS / 0</p>
+    <p class="eyebrow">PROJECTS / {entries.length}</p>
     <h1>Projects</h1>
-    <p>作ったもの。</p>
+    <p>作ったもの，設計上の判断，現在の状態。</p>
   </header>
-  <section class="project-placeholder" aria-labelledby="preparing-projects">
-    <h2 id="preparing-projects">掲載準備中</h2>
-    <p>まだありません。</p>
-    <p><a href="/guides/">Guides</a> / <a href="/devlog/">Devlog</a></p>
-  </section>
+  <PostList
+    sortable
+    filter={{ label: '状態', options: PROJECT_STATUS_OPTIONS, emptyMessage: '該当するProjectはありません。' }}
+    posts={entries.map((entry) => ({
+      ...entry.data,
+      href: `/projects/${entry.id}/`,
+      type: getProjectStatusLabel(entry.data.status),
+      filterValue: entry.data.status,
+      draft: entry.data.draft,
+    }))}
+    emptyMessage="公開中のProjectはありません。"
+  />
 </BaseLayout>

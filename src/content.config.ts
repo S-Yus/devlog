@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { DEVLOG_KIND_VALUES } from './lib/devlog-kinds';
 import { GUIDE_CATEGORY_VALUES } from './lib/guide-categories';
+import { PROJECT_STATUS_VALUES } from './lib/project-statuses';
 import { READING_SOURCE_TYPE_VALUES, READING_STATUS_VALUES } from './lib/reading-source-types';
 
 const historySchema = z
@@ -40,6 +41,14 @@ const requirePublishedHistory = (
     });
   }
 };
+
+const optionalUrl = z.preprocess(
+  (value) =>
+    value == null || (typeof value === 'string' && value.trim() === '')
+      ? undefined
+      : value,
+  z.url().optional(),
+);
 
 const devlogCommon = {
   title: z.string().min(1),
@@ -118,4 +127,22 @@ const reading = defineCollection({
     .superRefine(requirePublishedHistory),
 });
 
-export const collections = { guides, devlog, reading };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      publishedAt: z.coerce.date(),
+      status: z.enum(PROJECT_STATUS_VALUES),
+      tags: z.array(z.string().min(1)),
+      technologies: z.array(z.string().min(1)),
+      repositoryUrl: optionalUrl,
+      siteUrl: optionalUrl,
+      history: historySchema,
+      draft: z.boolean(),
+    })
+    .superRefine(requirePublishedHistory),
+});
+
+export const collections = { guides, devlog, reading, projects };

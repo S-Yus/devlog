@@ -2,11 +2,11 @@
 
 ### 1. プロジェクトを最新にする
 ```bash
-cd ~/workspace/projects/yusei-dev
+cd ~/workspace/yusei-dev
 git switch main
 git pull --ff-only
 ```
-### 2. 記事ファイルを作る
+### 2. 記事またはProjectsを作る
 - **完成した手順・解説**を書く場合は`Guide`。
 ```bash
 npm run new:guide -- install-lean-on-wsl
@@ -41,7 +41,16 @@ npm run new:reading:deep -- performance-law-of-large-language-models
 ```
 同じ生成先に，メソッド，実験，限界，関連論文まで書けるテンプレートが生成される。
 
-slugには小文字英数字とハイフンだけを使う。
+- **制作物や継続中のプロジェクトを紹介する**場合は`Projects`。
+```bash
+npm run new:project -- bulletin-board
+```
+生成先:
+`src/content/projects/bulletin-board.md`
+
+Projectsもほかの記事と同じMarkdown形式で，`draft`，更新履歴，前後の記事，いいね，検索，RSSの対象になる。再現手順は`Guide`，制作中の詳しい経過は`Devlog`へ書き，Project記事には制作物の概要，設計上の判断，現在の状態，関連リンクをまとめる。
+
+Markdown記事のslugには小文字英数字とハイフンだけを使う。
 ```text
 O: install-lean-on-wsl
 X: Install_Lean
@@ -79,6 +88,28 @@ draft: true
 ```
 執筆中は`draft: true`のまま。
 
+`Project`のFrontmatterは次の形。
+
+```markdown
+---
+title: "掲示板"
+description: "仕組みを理解しながら実装する小規模な掲示板"
+publishedAt: 2026-12-16
+status: ongoing
+tags:
+  - Web
+technologies:
+  - Node.js
+  - SQLite
+repositoryUrl: "https://github.com/ユーザー名/リポジトリ名"
+siteUrl: ""
+history: []
+draft: true
+---
+```
+
+`repositoryUrl`と`siteUrl`は任意。公開先がまだなければ，値を空欄のままにする。
+
 ### 4. ローカルで表示を確認する
 ```bash
 npm run dev
@@ -98,6 +129,10 @@ http://localhost:4321/devlog/
 `Reading`なら以下:
 ```text
 http://localhost:4321/reading/
+```
+`Projects`なら以下:
+```text
+http://localhost:4321/projects/
 ```
 開発環境では`draft: true`の記事も表示される。
 
@@ -156,6 +191,16 @@ readAt: 2026-08-10
 
 本文の`読書履歴`は読んだ範囲や理解度の記録，Frontmatterの`history`はサイトでの公開・更新履歴として使い分ける。
 
+`Project`の`status`は以下から選ぶ。
+
+| status | 使う場面 |
+|---|---|
+| `planning` | 構想や設計を整理している |
+| `ongoing` | 開発・改善を続けている |
+| `paused` | 一時的に作業を止めている |
+| `completed` | 当初の目的を達成した |
+| `archived` | 終了し，今後は更新しない |
+
 ### 6. 本番ビルドを確認する
 先に記事をcommitし，更新履歴が入った後にビルドを確認する。
 ```bash
@@ -193,6 +238,12 @@ git add src/content/reading/performance-law-of-large-language-models.md
 git commit -m "Add reading: Performance law of large language models"
 git push origin main
 ```
+`Projects`の場合：
+```bash
+git add src/content/projects/bulletin-board.md
+git commit -m "Add project: Bulletin board"
+git push origin main
+```
 
 ### 8. 自動公開を確認する
 push後は自動で処理される。
@@ -210,13 +261,14 @@ https://yusei.dev/guides/install-lean-on-wsl/
 ```
 ### 普段使うコマンドまとめ
 ```bash
-cd ~/workspace/projects/yusei-dev
+cd ~/workspace/yusei-dev
 git switch main
 git pull --ff-only
 
 npm run new:guide -- article-slug
 # または npm run new:reading -- paper-slug
 # または npm run new:reading:deep -- paper-slug
+# または npm run new:project -- project-slug
 code .
 npm run dev
 
