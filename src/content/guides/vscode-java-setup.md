@@ -13,8 +13,10 @@ tags:
 environment:
   - "WSL2 Ubuntu"
 estimatedMinutes: 10
-history: []
-draft: true
+history:
+  - at: "2026-12-30T13:48:51+09:00"
+    summary: "初版公開"
+draft: false
 ---
 
 Visual Studio Code（以下、VS Code）でJavaの開発環境を構築する手順をまとめる。
